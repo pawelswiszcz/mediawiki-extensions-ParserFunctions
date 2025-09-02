@@ -54,3 +54,19 @@ some unescaped string
 !! html
 
 !! end
+
+!! test
+#ParserFunctions TypeError: Unsupported operand types: int + string (T403241) for "- 1"
+!! wikitext
+{{#explode:||- 1}}
+!! html
+
+!! end
+
+!! test
+#ParserFunctions TypeError: Unsupported operand types: int + string (T403241) for "-1"
+!! wikitext
+{{#explode:||-1}}
+!! html
+
+!! end
