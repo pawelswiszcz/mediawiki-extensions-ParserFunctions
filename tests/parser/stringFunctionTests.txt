@@ -56,17 +56,18 @@ some unescaped string
 !! end
 
 !! test
-#ParserFunctions TypeError: Unsupported operand types: int + string (T403241) for "- 1"
+#explode with negative offset (T403241)
 !! wikitext
-{{#explode:||- 1}}
+{{#explode:Foo*Bar|*|-1}}
 !! html
-
+<p>Bar
+</p>
 !! end
 
 !! test
-#ParserFunctions TypeError: Unsupported operand types: int + string (T403241) for "-1"
+#explode with bad negative offset (T403241)
 !! wikitext
-{{#explode:||-1}}
+{{#explode:Foo*Bar|*|- 1}}
 !! html
 
 !! end
